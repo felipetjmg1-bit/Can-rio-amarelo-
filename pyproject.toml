@@ -1,42 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "speckle-automate-function"
 version = "0.1.0"
 requires-python = ">=3.11"
-authors = [{ name = "Speckle Systems", email = "hello@speckle.systems" }]
-maintainers = [{ name = "Speckle Systems", email = "hello@speckle.systems" }]
-description = "A Speckle Automate function template using specklepy"
+authors = [{ name = "Felipe Marcos de Abreu Aquino" }]
+maintainers = [{ name = "Impulso Digital Soluções em IA" }]
+description = "Função Speckle Automate para sumarização e análise de modelos BIM."
 readme = "README.md"
-license = "Apache-2.0"
-keywords = ["speckle", "automate", "bim", "aec"]
-
+license = { text = "Apache-2.0" }
+keywords = ["speckle", "automate", "bim", "aec", "reporting"]
 dependencies = [
     "specklepy>=3.2.4",
-    "speckle-automate>=0.1.0",
     "openai>=2.31.0",
-    "pydantic>=2.13.0"
+    "pydantic>=2.13.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "mypy==2.1.0",
-    "pytest==9.0.3",
-    "ruff==0.15.14",
+    "pytest>=8.0",
+    "ruff>=0.6",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
 [tool.ruff]
+line-length = 88
 exclude = [".venv", "**/*.yml"]
 
 [tool.ruff.lint]
-select = [
-    "E",  # pycodestyle
-    "F",  # pyflakes
-    "UP", # pyupgrade
-    "D",  # pydocstyle
-    "I",  # isort
-]
-
-[tool.ruff.lint.pydocstyle]
-convention = "google"
-
-[tool.setuptools]
-py-modules = []
+select = ["E", "F", "UP", "I"]
