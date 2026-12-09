@@ -1,7 +1,4 @@
-"""Operação Canário Amarelo - Speckle Automate Function.
-
-Integrando IA Aurora para análise soberana de dados BIM e Tokens Aurora.
-"""
+"""Operação Canário Amarelo: análise agregada de modelos BIM no Speckle."""
 
 import html
 
@@ -16,20 +13,20 @@ from speckle_automate import (
 
 
 class FunctionInputs(AutomateBase):
-    """Parâmetros de entrada para a função Aurora AI."""
+    """Parâmetros da função de análise BIM."""
 
     openai_api_key: SecretStr = Field(
         title="OpenAI API Key",
-        description="Chave para acessar o modelo Aurora/GPT para análise."
+        description="Chave de acesso ao provedor OpenAI configurado para análise."
     )
     analysis_prompt: str = Field(
         default=(
-            "Realize uma auditoria técnica rigorosa focada em soberania. "
-            "Verifique duplicidade de IDs, inconsistências de materiais e "
-            "valide a integridade dos dados para tokenização Aurora."
+            "Analise a consistência dos dados BIM resumidos. "
+            "Aponte possíveis duplicidades, lacunas e inconsistências "
+            "que possam ser verificadas a partir dos tipos e contagens fornecidos."
         ),
-        title="Prompt de Análise Soberana",
-        description="Instruções específicas para a auditoria de IA."
+        title="Prompt de Análise BIM",
+        description="Instruções específicas para a análise do resumo BIM."
     )
 
 
@@ -38,10 +35,10 @@ def generate_html_report(
     data_summary: str,
     object_types: dict,
 ) -> str:
-    """Gera um relatório HTML com o tema Operação Canário Amarelo.
+    """Gera um relatório HTML seguro com o tema Operação Canário Amarelo.
 
     Args:
-        analysis_result: Resultado da análise da IA Aurora.
+        analysis_result: Resultado textual retornado pelo provedor de IA.
         data_summary: Sumário dos dados processados.
         object_types: Dicionário com tipos de objetos e contagens.
 
