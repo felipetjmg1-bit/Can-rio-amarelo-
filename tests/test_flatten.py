@@ -19,6 +19,7 @@ def test_flattens_nested_elements_in_post_order():
 def test_supports_at_elements_fallback():
     child = FakeSpeckleObject("Objects.Child")
     root = FakeSpeckleObject("Objects.Root")
+    del root.elements
     setattr(root, "@elements", [child])
     assert list(flatten_base(root)) == [child, root]
 
