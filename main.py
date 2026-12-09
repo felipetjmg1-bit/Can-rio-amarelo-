@@ -1,8 +1,7 @@
 """Operação Canário Amarelo: análise agregada de modelos BIM no Speckle."""
 
-import html
-
 from flatten import flatten_base
+from reporting import escape_report_text, render_object_type_items
 from openai import OpenAI
 from pydantic import Field, SecretStr
 from speckle_automate import (
@@ -45,12 +44,9 @@ def generate_html_report(
     Returns:
         String contendo o HTML do relatório.
     """
-    object_types_html = "".join(
-        f"<li>{html.escape(str(t))}: <strong>{int(count)}</strong> elementos</li>"
-        for t, count in object_types.items()
-    )
-    safe_analysis_result = html.escape(analysis_result or "")
-    safe_data_summary = html.escape(data_summary or "")
+    object_types_html = render_object_type_items(object_types)
+    safe_analysis_result = escape_report_text(analysis_result)
+    safe_data_summary = escape_report_text(data_summary)
 
     html_content = f"""
     <!DOCTYPE html>
