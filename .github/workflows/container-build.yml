@@ -8,6 +8,7 @@ on:
       - "pyproject.toml"
       - "main.py"
       - "flatten.py"
+      - "reporting.py"
       - ".dockerignore"
       - ".github/workflows/container-build.yml"
   pull_request:
