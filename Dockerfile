@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /home/speckle
 
 COPY pyproject.toml README.md ./
-COPY flatten.py ./
+COPY flatten.py reporting.py ./
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir .
 
