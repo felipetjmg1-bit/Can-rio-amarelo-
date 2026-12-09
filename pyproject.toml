@@ -36,4 +36,4 @@ exclude = [".venv", "**/*.yml"]
 select = ["E", "F", "UP", "I"]
 
 [tool.setuptools]
-py-modules = ["flatten"]
+py-modules = ["flatten", "reporting"]
