@@ -20,7 +20,7 @@ O README apresenta a Operação Canário Amarelo como uma iniciativa de soberani
 
 ## Arquitetura e tecnologias
 
-Fluxo de código verificável: ponto de entrada `execute_automate_function` → `AutomationContext.receive_version()` → `flatten_base` → contagem de tipos de objetos e composição de resumo → chamada OpenAI Chat Completions com gpt-4o-mini → geração e armazenamento de relatório HTML e Markdown. O README menciona um fluxo e imagem de arquitetura, mas não documenta infraestrutura/deploy; a árvore não contém workflows públicos do GitHub Actions. A arquitetura sistêmica mais ampla é não documentada pelo código disponível.
+Fluxo de código verificável: ponto de entrada `execute_automate_function` → `AutomationContext.receive_version()` → `flatten_base` → contagem de tipos de objetos e composição de resumo → chamada OpenAI Chat Completions com gpt-4o-mini → geração e armazenamento de relatório HTML e Markdown. A arquitetura de execução usa uma função Python no ambiente Speckle Automate. O repositório agora inclui CI de código, validação documental e build de container. A implantação da função no serviço Speckle ainda precisa ser realizada e verificada separadamente.
 
 ```mermaid
 flowchart LR
@@ -32,16 +32,20 @@ flowchart LR
 
 - Python (linguagem reportada pelo GitHub; main.py).
 - Python >=3.11, conforme pyproject.toml.
-- Dependências declaradas: specklepy >=3.2.4, speckle-automate >=0.1.0, openai >=2.31.0 e pydantic >=2.13.0.
-- Dependências opcionais de desenvolvimento declaradas: mypy, pytest e ruff; sua presença não comprova execução de testes.
-- O código também importa flatten.flatten_base, mas não há módulo correspondente na árvore nem dependência `flatten` declarada no manifesto.
+- Dependências de aplicação declaradas: specklepy >=3.2.4, openai >=2.31.0 e pydantic >=2.13.0.
+- Dependências de desenvolvimento: pytest e ruff.
+- `flatten.py` implementa a travessia recursiva dos objetos Speckle e evita ciclos por identidade de objeto.
+- `speckle_automate` é uma integração de runtime do ambiente Speckle Automate; não é declarada como pacote instalável via PyPI neste projeto.
 
 ## Início rápido
 
 Os comandos abaixo refletem instruções, manifestos ou pontos de entrada presentes no repositório. Dependências externas, segredos e serviços estão indicados quando aplicável; a presença de um comando não equivale a uma execução validada.
 
-1. Instalação: não há comando de instalação documentado no README nem arquivo de lock/requisitos na árvore. pyproject.toml declara dependências e requer Python >=3.11, mas não prescreve um procedimento de instalação.
-2. Execução: main.py contém um bloco `if __name__ == "__main__"` que chama `execute_automate_function(automate_function, FunctionInputs)`, permitindo identificar o ponto de entrada. O README não informa comando de execução; não foi validada execução local e a importação `flatten` não está declarada/visível no repositório.
+1. Requisitos: Python 3.11 ou superior; Docker para validar a imagem de execução.
+2. Ambiente local: `python -m venv .venv`, ativar o ambiente e executar `python -m pip install -e ".[dev]"`.
+3. Testes: `python -m pytest -q`.
+4. Build do container: `docker build -t canario-amarelo .`.
+5. Execução integral: requer o contexto e o módulo `speckle_automate` disponibilizados pelo ambiente Speckle Automate. O comando local de execução da função não foi declarado como suportado sem esse runtime.
 
 
 ## Exemplo de uso
@@ -54,8 +58,8 @@ Exemplo compatível com as interfaces do código: em execução via Speckle Auto
 
 - Não apresentar soberania de dados, processamento em infraestrutura brasileira, IA Aurora própria, blockchain ou emissão de Tokens Aurora como capacidades comprovadas pelo código. A chamada é para OpenAI; embora os objetos não sejam incluídos diretamente na mensagem, o resumo de tipos/contagens é enviado ao serviço externo.
 - O código limita a contagem a `flat_objects[:150]`, mas inclui o total de objetos no resumo; documentar essa distinção para não sugerir análise integral dos elementos.
-- Não afirmar que testes passam, que a função foi implantada ou que os comandos funcionam: nenhum resultado de execução/teste foi verificado.
-- A inconsistência de dependência `flatten` pode impedir inicialização num ambiente instalado apenas com as dependências listadas.
+- Os testes automatizados cobrem a travessia de objetos aninhados, fallback `@elements`, valores nulos e ciclos; consulte os resultados recentes do GitHub Actions para o estado de cada execução.
+- O build do container valida o empacotamento, mas não prova que uma função foi registrada ou executada no serviço Speckle Automate.
 
 ## Contribuição
 
