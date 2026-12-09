@@ -3,6 +3,8 @@
 Integrando IA Aurora para análise soberana de dados BIM e Tokens Aurora.
 """
 
+import html
+
 from flatten import flatten_base
 from openai import OpenAI
 from pydantic import Field, SecretStr
@@ -47,9 +49,11 @@ def generate_html_report(
         String contendo o HTML do relatório.
     """
     object_types_html = "".join(
-        f"<li>{t}: <strong>{count}</strong> elementos</li>"
+        f"<li>{html.escape(str(t))}: <strong>{int(count)}</strong> elementos</li>"
         for t, count in object_types.items()
     )
+    safe_analysis_result = html.escape(analysis_result or "")
+    safe_data_summary = html.escape(data_summary or "")
 
     html_content = f"""
     <!DOCTYPE html>
@@ -181,24 +185,24 @@ def generate_html_report(
         <div class="container">
             <div class="header">
                 <h1>🐤 OPERAÇÃO CANÁRIO AMARELO</h1>
-                <p>Soberania Digital • Independência Financeira • Tokens Aurora</p>
+                <p>Análise de estrutura BIM • Relatórios automatizados • Speckle Automate</p>
                 <div>
-                    <span class="badge canario">BRASIL SOBERANO</span>
-                    <span class="badge">AUDITORIA IA</span>
-                    <span class="badge">BLOCKCHAIN NACIONAL</span>
+                    <span class="badge canario">ANÁLISE BIM</span>
+                    <span class="badge">RELATÓRIO TÉCNICO</span>
+                    <span class="badge">REVISÃO HUMANA</span>
                 </div>
             </div>
 
             <div class="content">
                 <div class="section">
                     <h2>📋 Sumário de Integridade</h2>
-                    <div class="data-summary">{data_summary}</div>
+                    <div class="data-summary">{safe_data_summary}</div>
                 </div>
 
                 <div class="section">
                     <h2>🛡️ Relatório de Auditoria Soberana</h2>
                     <div class="analysis-result">
-                        {analysis_result}
+                        {safe_analysis_result}
                     </div>
                 </div>
 
@@ -212,10 +216,10 @@ def generate_html_report(
                 <div class="section">
                     <h2>🇧🇷 Compromisso com a Nação</h2>
                     <p class="sovereignty-note">
-                        Este relatório foi processado sob infraestrutura crítica
-                        brasileira, garantindo que nenhum dado sensível deixe
-                        nossa jurisdição. A Operação Canário Amarelo assegura
-                        a resiliência do futuro digital do Brasil.
+                        Esta função envia à API OpenAI apenas o resumo agregado
+                        de tipos e contagens apresentado neste relatório. O
+                        provedor externo processa essa solicitação; revise as
+                        políticas de privacidade e confidencialidade antes do uso.
                     </p>
                 </div>
             </div>
@@ -280,7 +284,9 @@ def automate_function(
             ]
         )
 
-        analysis_result = response.choices[0].message.content
+        analysis_result = response.choices[0].message.content or (
+            "A API de análise não retornou conteúdo."
+        )
 
         # 4. Gerar relatório HTML temático
         html_report = generate_html_report(
@@ -289,11 +295,7 @@ def automate_function(
             object_types,
         )
 
-        # 5. Finalizar execução e salvar resultados
-        automate_context.mark_run_success(
-            "Auditoria Canário Amarelo concluída com sucesso."
-        )
-
+        # 5. Salvar resultados antes de marcar a execução como concluída
         with open("relatorio_canario.html", "w", encoding="utf-8") as f:
             f.write(html_report)
 
@@ -302,10 +304,14 @@ def automate_function(
 
         automate_context.store_file_result("relatorio_canario.html")
         automate_context.store_file_result("relatorio_canario.md")
+        automate_context.mark_run_success(
+            "Relatórios BIM gerados e armazenados com sucesso."
+        )
 
-    except Exception as e:
+    except Exception as exc:
         automate_context.mark_run_failed(
-            f"Erro na Operação Canário Amarelo: {str(e)}"
+            f"Falha na execução ({type(exc).__name__}). Consulte os logs "
+            "técnicos sem expor credenciais ou dados confidenciais."
         )
 
 
