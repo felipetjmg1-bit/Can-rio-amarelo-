@@ -1,0 +1,33 @@
+name: Container build
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "main.py"
+      - "flatten.py"
+      - ".dockerignore"
+      - ".github/workflows/container-build.yml"
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "main.py"
+      - "flatten.py"
+      - ".dockerignore"
+      - ".github/workflows/container-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build container image
+        run: docker build --pull --tag canario-amarelo:ci .
