@@ -34,3 +34,6 @@ exclude = [".venv", "**/*.yml"]
 
 [tool.ruff.lint]
 select = ["E", "F", "UP", "I"]
+
+[tool.setuptools]
+py-modules = ["flatten"]
